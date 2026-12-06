@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MINIGIN_MINIGIN_H
+#define MINIGIN_MINIGIN_H
 #include <string>
 #include <functional>
 #include <filesystem>
@@ -21,3 +22,4 @@ namespace dae
 		bool m_quit{};
 	};
 }
+#endif // MINIGIN_MINIGIN_H

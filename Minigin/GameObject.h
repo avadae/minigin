@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MINIGIN_GAMEOBJECT_H
+#define MINIGIN_GAMEOBJECT_H
 #include <string>
 #include <memory>
 #include "Transform.h"
@@ -27,3 +28,4 @@ namespace dae
 		std::shared_ptr<Texture2D> m_texture{};
 	};
 }
+#endif // MINIGIN_GAMEOBJECT_H

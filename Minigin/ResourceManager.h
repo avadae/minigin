@@ -1,4 +1,5 @@
-﻿#pragma once
+﻿#ifndef MINIGIN_RESOURCEMANAGER_H
+#define MINIGIN_RESOURCEMANAGER_H
 #include <filesystem>
 #include <string>
 #include <memory>
@@ -13,6 +14,7 @@ namespace dae
 	{
 	public:
 		void Init(const std::filesystem::path& data);
+		void UnloadUnusedResources();
 		void Destroy();
 		[[nodiscard]] std::shared_ptr<Texture2D> LoadTexture(const std::string& file);
 		[[nodiscard]] std::shared_ptr<Font> LoadFont(const std::string& file, uint8_t size);
@@ -24,7 +26,6 @@ namespace dae
 
 		friend class Singleton<ResourceManager>;
 		ResourceManager() = default;
-		virtual ~ResourceManager() = default;
-		void UnloadUnusedResources();
 	};
 }
+#endif // MINIGIN_RESOURCEMANAGER_H

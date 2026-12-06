@@ -1,4 +1,5 @@
-﻿#pragma once
+﻿#ifndef MINIGIN_TEXTURE2D_H
+#define MINIGIN_TEXTURE2D_H
 #include <glm/vec2.hpp>
 #include <string>
 
@@ -26,3 +27,4 @@ namespace dae
 		SDL_Texture* m_texture;
 	};
 }
+#endif // MINIGIN_TEXTURE2D_H

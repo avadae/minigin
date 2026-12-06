@@ -1,6 +1,6 @@
-#pragma once
+#ifndef MINIGIN_SCENE_H
+#define MINIGIN_SCENE_H
 #include <memory>
-#include <string>
 #include <vector>
 #include "GameObject.h"
 
@@ -28,5 +28,5 @@ namespace dae
 
 		std::vector < std::unique_ptr<GameObject>> m_objects{};
 	};
-
 }
+#endif // MINIGIN_SCENE_H

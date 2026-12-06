@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MINIGIN_TRANSFORM_H
+#define MINIGIN_TRANSFORM_H
 #include <glm/glm.hpp>
 
 namespace dae
@@ -13,3 +14,4 @@ namespace dae
 		glm::vec3 m_position;
 	};
 }
+#endif // MINIGIN_TRANSFORM_H

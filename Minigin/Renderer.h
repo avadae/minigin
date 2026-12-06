@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MINIGIN_RENDERER_H
+#define MINIGIN_RENDERER_H
 #include <SDL3/SDL.h>
 #include "Singleton.h"
 
@@ -25,11 +26,11 @@ namespace dae
 	private:
 		SDL_Renderer* m_renderer{};
 		SDL_Window* m_window{};
-		SDL_Color m_clearColor{};	
+		SDL_Color m_clearColor{};
 
 		friend class Singleton<Renderer>;
 		Renderer() = default;
-		virtual ~Renderer() = default;
 	};
 }
+#endif // MINIGIN_RENDERER_H
 

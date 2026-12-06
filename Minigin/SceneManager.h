@@ -1,6 +1,6 @@
-#pragma once
+#ifndef MINIGIN_SCENEMANAGER_H
+#define MINIGIN_SCENEMANAGER_H
 #include <vector>
-#include <string>
 #include <memory>
 #include "Scene.h"
 #include "Singleton.h"
@@ -22,3 +22,4 @@ namespace dae
 		std::vector<std::unique_ptr<Scene>> m_scenes{};
 	};
 }
+#endif // MINIGIN_SCENEMANAGER_H

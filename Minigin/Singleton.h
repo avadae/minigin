@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MINIGIN_SINGLETON_H
+#define MINIGIN_SINGLETON_H
 namespace dae
 {
 	template <typename T>
@@ -21,3 +22,4 @@ namespace dae
 		Singleton() = default;
 	};
 }
+#endif // MINIGIN_SINGLETON_H

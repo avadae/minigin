@@ -1,4 +1,5 @@
-#pragma once
+#ifndef MINIGIN_FONT_H
+#define MINIGIN_FONT_H
 #include <string>
 
 struct TTF_Font;
@@ -22,3 +23,4 @@ namespace dae
 		TTF_Font* m_font;
 	};
 }
+#endif // MINIGIN_FONT_H

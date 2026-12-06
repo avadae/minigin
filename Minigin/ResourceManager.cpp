@@ -7,7 +7,7 @@
 
 namespace fs = std::filesystem;
 
-void dae::ResourceManager::Init(const std::filesystem::path& dataPath)
+void dae::ResourceManager::Init(const fs::path& dataPath)
 {
 	m_dataPath = dataPath;
 
@@ -53,7 +53,7 @@ void dae::ResourceManager::UnloadUnusedResources()
 	});
 }
 
-std::filesystem::path dae::ResourceManager::ToFullPath(const std::filesystem::path& file)
+fs::path dae::ResourceManager::ToFullPath(const fs::path& file)
 {
 	return GetInstance().m_dataPath / file;
 }

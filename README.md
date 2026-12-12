@@ -48,13 +48,7 @@ Chocolatey unfortunately has only support for emscripten 3.1.40 but we'd like to
     ./emsdk install latest
     ./emsdk activate latest --global
 
-
-Then, in a terminal, navigate to the root folder of your project. Run this:
-
-    mkdir build_web
-    cd build_web
-    emcmake cmake ..
-    emmake ninja
+Now you can use the emscripten-debug and emscripten-release cmake presets.
 
 To be able to see the webpage you can start a python webserver in the build_web folder
 
@@ -77,7 +71,7 @@ In a terminal on OSX, navigate to the root folder. Run this:
     emcmake cmake .. -DCMAKE_OSX_ARCHITECTURES=""
     emmake make
 
-To be able to see the webpage you can start a python webserver in the build_web folder
+To be able to see the webpage you can start a python webserver in the output folder
 
     python3 -m http.server
 

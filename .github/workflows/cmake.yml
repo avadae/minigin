@@ -17,7 +17,7 @@ jobs:
         BUILD_TYPE: [Release, Debug]
 
     steps:
-    - uses: actions/checkout@latest
+    - uses: actions/checkout@v7
 
     - uses: lukka/get-cmake@latest
 

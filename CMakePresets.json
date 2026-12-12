@@ -34,7 +34,7 @@
         {
             "name": "msvc-x64-release",
             "displayName": "x64 Release",
-            "description": "Target Windows (64-bit) with the Visual Studio development environment. (RelWithDebInfo)",
+            "description": "Target Windows (64-bit) with the Visual Studio development environment. (Release)",
             "inherits": "msvc-x64-debug",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"

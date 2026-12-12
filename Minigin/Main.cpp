@@ -42,7 +42,7 @@ int main(int, char*[]) {
 	if(!fs::exists(data_location))
 		data_location = "../Data/";
 #endif
-	dae::Minigin engine(data_location);
+	dae::Minigin engine(data_location, "Programming 4 Assignment");
 	engine.Run(load);
     return 0;
 }

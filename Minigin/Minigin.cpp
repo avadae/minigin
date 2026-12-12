@@ -49,7 +49,7 @@ void PrintSDLVersion()
 	LogSDLVersion("Linked with SDL_ttf ", SDL_VERSIONNUM_MAJOR(version), SDL_VERSIONNUM_MINOR(version),	SDL_VERSIONNUM_MICRO(version));
 }
 
-dae::Minigin::Minigin(const std::filesystem::path& dataPath)
+dae::Minigin::Minigin(const std::filesystem::path& dataPath, const std::string& windowTitle)
 {
 	PrintSDLVersion();
 
@@ -60,7 +60,7 @@ dae::Minigin::Minigin(const std::filesystem::path& dataPath)
 	}
 
 	g_window = SDL_CreateWindow(
-		"Programming 4 assignment",
+		windowTitle.c_str(),
 		1024,
 		576,
 		SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE

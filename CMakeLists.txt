@@ -43,6 +43,7 @@ if(NOT glm_FOUND)
     URL https://github.com/g-truc/glm/releases/download/1.0.3/glm-1.0.3.zip
     DOWNLOAD_NO_PROGRESS ON
     DOWNLOAD_DIR ${CMAKE_BINARY_DIR}/downloads
+    SYSTEM
   )
   FetchContent_MakeAvailable(glm)
 endif()

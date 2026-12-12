@@ -45,6 +45,7 @@ if(NOT glm_FOUND)
     DOWNLOAD_DIR ${CMAKE_BINARY_DIR}/downloads
     SYSTEM
   )
+  set(GLM_BUILD_LIBRARY OFF) # We only need the headers
   FetchContent_MakeAvailable(glm)
 endif()
 
@@ -126,7 +127,7 @@ target_include_directories("${TARGET_NAME}" PUBLIC
 target_link_libraries("${TARGET_NAME}" PUBLIC
   SDL3::SDL3
   SDL3_ttf::SDL3_ttf
-  glm::glm
+  glm::glm-header-only
   ${VLD_LIBRARIES}
 )
 

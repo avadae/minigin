@@ -57,7 +57,7 @@ jobs:
         run: |
           mkdir -p dist
           cp build-web/Minigin/minigin.* dist/
-          cp web/*.html dist/
+          cp Minigin/web/*.html dist/
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v5

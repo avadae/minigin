@@ -86,5 +86,7 @@ This project is build with github actions.
   - In your repository Settings -> Pages set "Source" to "Github Actions" or this won't work.
 - You can embed this page with
 
-```<iframe style="position: absolute; top: 0px; left: 0px; width: 1024px; height: 576px;" src="https://<username>.github.io/<repository>/" loading="lazy"></iframe>```
+```html
+<iframe style="position: absolute; top: 0px; left: 0px; width: 1024px; height: 576px;" src="https://<username>.github.io/<repository>/" loading="lazy"></iframe>
+```
 

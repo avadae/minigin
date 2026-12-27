@@ -56,7 +56,7 @@ jobs:
       - name: Prepare Artifact
         run: |
           mkdir -p dist
-          cp build-web/minigin_web.* dist/
+          cp build-web/minigin.* dist/
           cp web/*.html dist/
 
       - name: Upload Pages Artifact

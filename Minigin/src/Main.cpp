@@ -14,8 +14,6 @@
 #include <filesystem>
 namespace fs = std::filesystem;
 
-#pragma warning(disable : 4189)
-
 static void load()
 {
 	auto& scene = dae::SceneManager::GetInstance().CreateScene();
@@ -34,8 +32,6 @@ static void load()
 	to->SetColor({ 255, 255, 0, 255 });
 	to->SetPosition(292, 20);
 	scene.Add(std::move(to));
-
-	int* i = new int(22);
 }
 
 int main(int, char*[]) {

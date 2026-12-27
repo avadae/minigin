@@ -15,7 +15,7 @@
 include(FindPackageHandleStandardArgs)
 
 # ------------------------------------------------------------
-# User override. 
+# User override.
 # Use cmake -DSTEAMWORKS_ROOT="C:/SDKs/steamworks_sdk_163" ..
 # ------------------------------------------------------------
 
@@ -24,8 +24,8 @@ set(STEAMWORKS_ROOT "" CACHE PATH
 )
 
 # ------------------------------------------------------------
-# Auto-detection. If the user did not specify STEAMWORKS_ROOT, 
-# we search for a directory named steamworks_sdk_* in the root 
+# Auto-detection. If the user did not specify STEAMWORKS_ROOT,
+# we search for a directory named steamworks_sdk_* in the root
 # of the project.
 # ------------------------------------------------------------
 
@@ -125,3 +125,56 @@ if(Steamworks_FOUND)
         )
     endif()
 endif()
+
+# ------------------------------------------------------------
+# Helper function to enable Steamworks for a target
+# ------------------------------------------------------------
+
+function(enable_steamworks target_name)
+  if(NOT TARGET "${target_name}")
+    message(FATAL_ERROR "enable_steamworks: target '${target_name}' does not exist.")
+  endif()
+
+  if(NOT Steamworks_FOUND)
+    return()
+  endif()
+
+  set(app_id "480")
+  if(ARGC GREATER 1)
+    set(app_id "${ARGV1}")
+  endif()
+
+  target_link_libraries("${target_name}" PUBLIC Steamworks::Steamworks)
+  target_compile_definitions("${target_name}" PRIVATE USE_STEAMWORKS)
+
+  if(WIN32)
+    add_custom_command(TARGET "${target_name}" POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E copy
+              "${Steamworks_RUNTIME_DLL}"
+              "$<TARGET_FILE_DIR:${target_name}>"
+      COMMENT "Copying Steamworks runtime DLL"
+      VERBATIM
+    )
+  elseif(APPLE)
+    add_custom_command(TARGET "${target_name}" POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+              "${Steamworks_LIBRARIES}"
+              "$<TARGET_BUNDLE_DIR:${target_name}>/Contents/Frameworks/"
+      COMMENT "Copying Steamworks framework library"
+      VERBATIM
+    )
+  else()
+    add_custom_command(TARGET "${target_name}" POST_BUILD
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+              "${Steamworks_LIBRARIES}"
+              "$<TARGET_FILE_DIR:${target_name}>"
+      COMMENT "Copying Steamworks runtime library"
+      VERBATIM
+    )
+  endif()
+
+  add_custom_command(TARGET "${target_name}" POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E echo "${app_id}" > "$<TARGET_FILE_DIR:${target_name}>/steam_appid.txt"
+    COMMENT "Generating steam_appid.txt (${app_id})"
+  )
+endfunction()

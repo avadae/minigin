@@ -14,15 +14,11 @@ jobs:
     runs-on: windows-latest
     strategy:
       matrix:
-        BUILD_TYPE: [Release, Debug]
+        preset: [msvc-x64-debug, msvc-x64-release]
 
     steps:
-    - uses: actions/checkout@v7
-
-    - uses: lukka/get-cmake@latest
-
-    - name: Configure CMake
-      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{matrix.BUILD_TYPE}}
-
-    - name: Build
-      run: cmake --build ${{github.workspace}}/build --config ${{matrix.BUILD_TYPE}}
+      - uses: actions/checkout@v7
+      - name: Configure CMake
+        run: cmake --preset msvc-x64
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}

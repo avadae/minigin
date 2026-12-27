@@ -38,9 +38,9 @@ int main(int, char*[]) {
 #if __EMSCRIPTEN__
 	fs::path data_location = "";
 #else
-	fs::path data_location = "./Data/";
+	fs::path data_location = "./data/";
 	if(!fs::exists(data_location))
-		data_location = "../Data/";
+		data_location = "../data/";
 #endif
 	dae::Minigin engine(data_location, "Programming 4 Assignment");
 	engine.Run(load);

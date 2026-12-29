@@ -13,6 +13,7 @@ add_executable(${TARGET_NAME}
   src/TextObject.cpp
   src/Texture2D.cpp
   src/Transform.cpp
+  app.rc
 )
 
 # enable c++20 features
@@ -34,8 +35,6 @@ else()
   target_compile_options(${TARGET_NAME} PRIVATE -Wall -Wextra -Werror)
 endif()
 
-
-
 if(EMSCRIPTEN)
   set(EMSCRIPTEN_COMPILE_FLAGS "${EMSCRIPTEN_LINK_FLAGS} -g")
   set(EMSCRIPTEN_LINK_FLAGS "${EMSCRIPTEN_LINK_FLAGS} -sUSE_FREETYPE=1 -g -sALLOW_MEMORY_GROWTH --preload-file \"${CMAKE_CURRENT_SOURCE_DIR}/data@/\"")
@@ -49,6 +48,7 @@ if(EMSCRIPTEN)
       LINK_FLAGS "${EMSCRIPTEN_LINK_FLAGS}"
   )
 
+  # Copy web folder to output directory after build
   add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/web" "$<TARGET_FILE_DIR:${TARGET_NAME}>/"
   )
@@ -73,8 +73,10 @@ elseif(WIN32)
     )
   endforeach()
 
+  # Enable Steamworks support if available
   enable_steamworks("${TARGET_NAME}")
 
+  # Copy data folder to output directory after build
   add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data" "$<TARGET_FILE_DIR:${TARGET_NAME}>/data"
   )
@@ -92,6 +94,7 @@ elseif(APPLE)
     COMMAND install_name_tool -change "@rpath/libSDL3.0.dylib" "@executable_path/../Frameworks/libSDL3.0.dylib" "$<TARGET_FILE:${TARGET_NAME}>"
   )
 
+  # Enable Steamworks support if available
   enable_steamworks("${TARGET_NAME}")
 
   # Copy data folder to output directory after build
@@ -99,6 +102,7 @@ elseif(APPLE)
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/data" "$<TARGET_FILE_DIR:${TARGET_NAME}>/data"
   )
 else()
+  # Enable Steamworks support if available
   enable_steamworks("${TARGET_NAME}")
 
   # Copy data folder to output directory after build

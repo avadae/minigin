@@ -3,15 +3,12 @@
     "configurePresets": [
         {
             "name": "msvc-x64",
-            "displayName": "Win x64 (Debug / Release)",
+            "displayName": "Windows x64",
             "description": "Target Windows (64-bit) with the Visual Studio development environment.",
             "generator": "Visual Studio 18 2026",
             "binaryDir": "${sourceDir}/out/build/${presetName}",
             "installDir": "${sourceDir}/out/install/${presetName}",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
+            "architecture": "x64",
             "cacheVariables": {
                 "CMAKE_CONFIGURATION_TYPES": "Debug;Release"
             },
@@ -86,13 +83,13 @@
     "buildPresets": [
         {
             "name": "msvc-x64-debug",
-            "displayName": "MSVC x64 Debug",
+            "displayName": "Windows x64 Debug",
             "configurePreset": "msvc-x64",
             "configuration": "Debug"
         },
         {
             "name": "msvc-x64-release",
-            "displayName": "MSVC x64 Release",
+            "displayName": "Windows x64 Release",
             "configurePreset": "msvc-x64",
             "configuration": "Release"
         }

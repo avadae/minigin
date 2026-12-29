@@ -2,10 +2,7 @@ cmake_minimum_required(VERSION 4.1)
 project(Minigin)
 include(FetchContent)
 
-if(CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS MATCHES "NOTFOUND")
-  message(WARNING "clang-scan-deps not found, C++ module dependency scanning will be disabled")
-  set(CMAKE_CXX_SCAN_FOR_MODULES OFF CACHE BOOL "Disable C++ module scanning" FORCE)
-endif()
+message("Using CMake version " ${CMAKE_VERSION})
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 

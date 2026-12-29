@@ -17,8 +17,11 @@ jobs:
         preset: [msvc-x64-debug, msvc-x64-release]
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
       - name: Configure CMake
         run: cmake --preset msvc-x64
+
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}

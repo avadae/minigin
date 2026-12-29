@@ -22,7 +22,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - uses: actions/cache@v6
+      - name: Cache dependencies
+        uses: actions/cache@v6
         with:
           path: ./build-web/_deps
           key: build-emscripten-deps
@@ -38,7 +39,13 @@ jobs:
           emcc --version
           cmake --version
 
-      - uses: lukka/get-cmake@latest
+      - name: Get CMake
+        uses: lukka/get-cmake@latest
+
+      - name: Verify Emscripten
+        run: |
+          emcc --version
+          cmake --version
 
       - name: Configure (CMake)
         run: |
